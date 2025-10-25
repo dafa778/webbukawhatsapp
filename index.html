@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unban WhatsApp — Web RazorDev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent1:#00f0d6;
+      --accent2:#7a5cff;
+    }
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background-color:#000;
+      color:#e8f7f0;
+      display:flex;
+      justify-content:center;
+      padding:20px;
+    }
+    .container{
+      width:100%;
+      max-width:450px;
+      text-align:center;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--accent1);
+      font-weight:700;
+      margin-bottom:20px;
+    }
+    .hamb{font-size:26px;}
+    .card{
+      background:#0b0d10;
+      border-radius:15px;
+      padding:25px;
+      box-shadow:0 0 15px rgba(0,0,0,0.4);
+    }
+
+    /* Avatar foto bulat */
+    .avatar{
+      width:110px;
+      height:110px;
+      margin:0 auto;
+      position:relative;
+      border-radius:50%;
+      overflow:hidden;
+      background:#0f1316;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 3px 8px rgba(0,0,0,0.6);
+      border:3px solid rgba(255,255,255,0.06);
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .avatar::after{
+      content:"";
+      position:absolute;
+      inset:6px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,0.06);
+      pointer-events:none;
+    }
+
+    .check{
+      position:absolute;
+      right:-2px;
+      bottom:-2px;
+      background:#00c37a;
+      color:#fff;
+      border-radius:50%;
+      width:32px;
+      height:32px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:18px;
+      border:3px solid #0b0d10;
+      box-shadow:0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    h1{margin:14px 0 22px;font-size:22px;}
+    label{
+      text-align:left;
+      display:block;
+      margin-bottom:6px;
+      color:#ccc;
+    }
+    input, select{
+      width:100%;
+      padding:14px;
+      border-radius:10px;
+      border:none;
+      background:#14191c;
+      color:#fff;
+      margin-bottom:14px;
+      font-size:15px;
+    }
+    select{
+      appearance:auto;
+    }
+    button{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      font-weight:700;
+      color:#051018;
+      font-size:16px;
+      cursor:pointer;
+    }
+    p.hint{
+      font-size:13px;
+      color:#999;
+      margin-top:14px;
+      line-height:1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="hamb">☰</div>
+      <div class="title">Web RazorDev</div>
+    </div>
+
+    <div class="card">
+      <!-- ==== Ganti logo garis jadi foto logo JPG ==== -->
+      <div class="avatar">
+        <img src="https://files.catbox.moe/5s8fmb.jpg" alt="Logo Foto">
+        <div class="check">✔</div>
+      </div>
+
+      <h1>Unban WhatsApp</h1>
+
+      <form id="formBanding" onsubmit="return handleSubmit(event)">
+        <label>Nomor WhatsApp yang diblokir</label>
+        <input type="tel" id="nomor" placeholder="+62xxxxxxxxxxx" required>
+
+        <label>Pilih Opsi Band</label>
+        <select id="alasan" required>
+          <option value="">-- Pilih alasan --</option>
+          <option value="spam">Opsi Spam</option>
+          <option value="permanenv1">Opsi Permanenv1</option>
+        </select>
+
+        <button type="submit">KIRIM BANDING</button>
+      </form>
+
+      <p class="hint">
+        Saat tombol ditekan: sistem akan mencoba membuka aplikasi Gmail (Android). Silahkan kirim pesannya lalu tunggu balasan WhatsApp.
+      </p>
+    </div>
+  </div>
+
+<script>
+  function handleSubmit(e){
+    e.preventDefault();
+    const nomor = document.getElementById('nomor').value.trim();
+    const alasan = document.getElementById('alasan').value;
+    const alasanText = document.querySelector(`#alasan option[value="${alasan}"]`).text;
+
+    const subject = encodeURIComponent("Permohonan Unban WhatsApp - " + nomor);
+    const body = encodeURIComponent(
+      "Halo Tim WhatsApp,\n\n" +
+      "Saya ingin mengajukan banding untuk nomor berikut:\n" +
+      "Nomor: " + nomor + "\n" +
+      "Alasan: " + alasanText + "\n\n" +
+      "Mohon dipertimbangkan kembali. Terima kasih.\n"
+    );
+
+    const mailtoURL = `mailto:support@whatsapp.com?subject
+      :smb@support.whatsapp.com?subject
+      :android@support.whatsapp.com?subject
+      =${subject}&body=${body}`;
+
+    const subject = encodeURIComponent("Permohonan Unban WhatsApp - " + nomor);
+    const body = encodeURIComponent(
+      "Hello, dear WhatsApp support, and I appreciate WhatsApp. Let me introduce myself. My name is [RazorOfficial]. I am a new WhatsApp user. I would like to permanently suspend my WhatsApp account application. I'm a new WhatsApp user and I'd like to request that my WhatsApp account be permanently suspended [+62]. I haven't violated WhatsApp's policies. I know the rules, and I respect your policies. Please forgive me immediately today, as I'm a new user. Please unblock my WhatsApp account, which has been permanently blocked. https://www.whatsapp.com/legal/terms-of-service?lang=id_ID)+(https://faq.whatsapp.com/361005896189245?locale=id_ID WhatsApp service terms: I'd like to explain the issue of my account being permanently suspended. I respect all of you. I promise I haven't communicated with or violated WhatsApp. I want to retrieve my important personal and work data. Please restore it immediately, as I need a WhatsApp account and keeping in touch with my family is very important to me. I will continue to comply with WhatsApp's service terms going forward. Thank you for your help and the quickest response from other WhatsApp teams. Dear me [RazorOfficial].\n"
+    );
+
+    const mailtoURL = `mailto:support@whatsapp.com?subject
+      :smb@support.whatsapp.com?subject
+      :android@support.whatsapp.com?subject
+      =${subject}&body=${body}`;
+
+    if (/Android/i.test(navigator.userAgent)) {
+      window.location.href = `intent:${mailtoURL}#Intent;package=com.google.android.gm;scheme=mailto;end;`;
+    } else {
+      window.location.href = mailtoURL;
+    }
+
+    return false;
+  }
+</script>
+
+</body>
+</html>
